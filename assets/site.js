@@ -110,14 +110,11 @@
     setTimeout(sweep, 1400);
   }
 
-  /* ---- Gmail compose links (address assembled in JS, never in the HTML) ---- */
+  /* ---- Email links still in data-gmail form: build them as mailto ---- */
   document.querySelectorAll('a[data-gmail]').forEach(function (a) {
     var to = a.getAttribute('data-user') + '@' + a.getAttribute('data-domain');
-    a.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) +
-      '&su=' + (a.getAttribute('data-su') || '') +
-      '&body=' + (a.getAttribute('data-body') || '');
-    a.target = '_blank';
-    a.rel = 'noopener';
+    a.href = 'mailto:' + to + '?subject=' + (a.getAttribute('data-su') || '') +
+      '&body=' + (a.getAttribute('data-body') || '').replace(/%0A/g, '%0D%0A');
   });
 
   /* ---- rotating hero review ---- */
